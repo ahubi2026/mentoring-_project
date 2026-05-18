@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>나를 이끄는 위인멘토</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">H</span>
+          <div>
+            <strong>HerSelf Mentor</strong>
+            <span>AI 셀프리더십 성장 플랫폼</span>
+          </div>
+        </div>
+        <nav class="nav" aria-label="주요 화면">
+          <button class="nav-item active" data-view="diagnosis">진단</button>
+          <button class="nav-item" data-view="result">결과 리포트</button>
+          <button class="nav-item" data-view="mentor">멘토링 룸</button>
+          <button class="nav-item" data-view="journal">성찰 일지</button>
+          <button class="nav-item" data-view="dashboard">성장 대시보드</button>
+        </nav>
+        <div class="research-note">
+          <span>연구 설계</span>
+          <strong>ASLQ 기반 예비진단</strong>
+          <p>성인 여성 맥락에 맞춘 9문항으로 사전-사후 변화와 성찰 기록을 확인합니다.</p>
+        </div>
+      </aside>
+
+      <main>
+        <section class="topbar">
+          <div>
+            <p class="eyebrow">AI 위인 멘토와 함께하는 성장 여정</p>
+            <h1>나를 이끄는 위인멘토</h1>
+          </div>
+          <button id="exportCsv" class="icon-button" title="익명 CSV 내보내기" aria-label="익명 CSV 내보내기">
+            <span>CSV</span>
+          </button>
+        </section>
+
+        <section id="diagnosis" class="view active-view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Self-Leadership Diagnosis</p>
+              <h2>9문항 셀프리더십 진단</h2>
+            </div>
+            <div class="scale-strip" aria-label="응답 척도">
+              <span>1 전혀 아님</span>
+              <span>3 보통</span>
+              <span>5 매우 그러함</span>
+            </div>
+          </div>
+
+          <form id="diagnosisForm" class="question-grid"></form>
+
+          <div class="profile-panel">
+            <label>
+              현재 고민 분야
+              <select id="issue">
+                <option>커리어</option>
+                <option>관계</option>
+                <option>학습</option>
+                <option>자기돌봄</option>
+                <option>전환기</option>
+              </select>
+            </label>
+            <label>
+              원하는 멘토링 톤
+              <select id="tone">
+                <option>전략 코칭형</option>
+                <option>따뜻한 격려형</option>
+                <option>단호한 조언형</option>
+                <option>성찰 질문형</option>
+              </select>
+            </label>
+            <button type="submit" form="diagnosisForm" class="primary-action">결과 보기</button>
+          </div>
+        </section>
+
+        <section id="result" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Result Report</p>
+              <h2>요인별 점수와 해석</h2>
+            </div>
+            <button id="savePostScore" class="secondary-action">현재 결과를 사후진단으로 저장</button>
+          </div>
+          <div class="result-layout">
+            <div class="score-card">
+              <canvas id="radarChart" width="420" height="420" aria-label="셀프리더십 레이더 차트"></canvas>
+            </div>
+            <div class="score-list" id="scoreList"></div>
+          </div>
+        </section>
+
+        <section id="mentor" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">AI Mentoring Room</p>
+              <h2>진단 기반 위인멘토 매칭</h2>
+            </div>
+          </div>
+          <div class="mentor-layout">
+            <article class="mentor-card" id="mentorCard"></article>
+            <div class="chat-panel">
+              <div class="chat-log" id="chatLog"></div>
+              <form id="chatForm" class="chat-form">
+                <input id="chatInput" type="text" placeholder="지금 가장 다루고 싶은 고민을 적어보세요" />
+                <button class="primary-action" type="submit">보내기</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section id="journal" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Reflection Journal</p>
+              <h2>오늘의 실천과 성찰</h2>
+            </div>
+          </div>
+          <div class="journal-layout">
+            <form id="journalForm" class="journal-form">
+              <label>
+                오늘 실행한 작은 행동
+                <input id="actionDone" type="text" placeholder="예: 내일 할 일 1개 정하기" />
+              </label>
+              <label>
+                성찰 기록
+                <textarea id="reflection" rows="7" placeholder="오늘의 선택, 배운 점, 다음 행동을 적어보세요"></textarea>
+              </label>
+              <button class="primary-action" type="submit">성찰 저장</button>
+            </form>
+            <div class="journal-list" id="journalList"></div>
+          </div>
+        </section>
+
+        <section id="dashboard" class="view">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">My Growth Dashboard</p>
+              <h2>성장 변화와 연구 로그</h2>
+            </div>
+          </div>
+          <div class="dashboard-grid">
+            <article class="metric">
+              <span>전체 평균</span>
+              <strong id="overallScore">0.0</strong>
+            </article>
+            <article class="metric">
+              <span>성찰 기록</span>
+              <strong id="journalCount">0</strong>
+            </article>
+            <article class="metric">
+              <span>멘토 대화</span>
+              <strong id="chatCount">0</strong>
+            </article>
+            <article class="metric">
+              <span>사전-사후 변화</span>
+              <strong id="changeScore">대기</strong>
+            </article>
+          </div>
+          <div class="timeline" id="growthTimeline"></div>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
